@@ -8,6 +8,11 @@ import Services from './sections/Services';
 import HowItWorks from './sections/HowItWorks';
 import PaymentOrbit from './sections/PaymentOrbit';
 import KeyFeatures from './sections/KeyFeatures';
+import Story from './sections/Story';
+import Advantages from './sections/Advantages';
+import BeneficiariesAccordion from './sections/BeneficiariesAccordion';
+import AffiliatePanel from './sections/AffiliatePanel';
+import ReviewPlatforms from './sections/ReviewPlatforms';
 
 export default function App() {
   const [modal, setModal] = useState(null);
@@ -28,6 +33,11 @@ export default function App() {
           <HowItWorks onOpenModal={setModal} />
           <PaymentOrbit onOpenModal={setModal} />
           <KeyFeatures />
+          <Story onOpenModal={setModal} />
+          <Advantages onOpenModal={setModal} />
+          <BeneficiariesAccordion onOpenModal={setModal} />
+          <AffiliatePanel onOpenModal={setModal} />
+          <ReviewPlatforms />
         </main>
         <ActionModal modal={modal} onClose={() => setModal(null)} />
       </div>
