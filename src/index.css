@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-hero: "Fira Sans", "Inter", ui-sans-serif, sans-serif;
+
+  --color-brand-orange: #ff7a2a;
+  --color-brand-orange-bright: #ffa265;
+  --color-brand-orange-deep: #fe7121;
+  --color-brand-amber: #ff7220;
+  --color-brand-solid: #ef5a16;
+  --color-surface-card: #121010;
+  --color-surface-dark: #0a0909;
+  --color-badge-bg: #231f20;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #000000;
+  }
+}
