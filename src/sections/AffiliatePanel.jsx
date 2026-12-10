@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Lock } from 'lucide-react';
-import affiliateIllustration from '../assets/illustrations/affiliate-illustration.png';
+import affiliateIllustration from '../assets/illustrations/affiliate-illustration.webp';
 import Button from '../components/Button';
 import SectionHeader from '../components/SectionHeader';
 
@@ -63,7 +63,9 @@ export default function AffiliatePanel({ onOpenModal }) {
             <img
               src={affiliateIllustration}
               alt="Affiliate and Child Panel reseller program illustration"
-              className="w-full max-w-[460px] h-auto rounded-2xl select-none"
+              loading="lazy"
+              decoding="async"
+              className="w-full max-w-[460px] h-auto rounded-3xl select-none [mask-image:radial-gradient(closest-side,black_88%,transparent_100%)]"
             />
           </motion.div>
         </div>

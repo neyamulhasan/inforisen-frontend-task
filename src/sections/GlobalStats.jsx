@@ -8,7 +8,7 @@ import {
   Users,
   UsersRound,
 } from 'lucide-react';
-import bgAmbientGlow from '../assets/images/bg-ambient-glow.png';
+import bgAmbientGlow from '../assets/images/bg-ambient-glow.webp';
 import Button from '../components/Button';
 import { FourPointStar } from '../components/SparkleOrnament';
 

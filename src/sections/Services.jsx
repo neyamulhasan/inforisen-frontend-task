@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import bgFloralPattern from '../assets/images/bg-floral-pattern.png';
-import smmShowcaseIllustration from '../assets/illustrations/smm-services-facebook.png';
+import bgFloralPattern from '../assets/images/bg-floral-pattern.webp';
+import smmShowcaseIllustration from '../assets/illustrations/smm-services-facebook.webp';
 import facebookIcon from '../assets/icons/facebook-smm-panel-icon.png';
 import instagramIcon from '../assets/icons/instagram-smm-panel-icon.png';
 import youtubeIcon from '../assets/icons/youtube-smm-panel-icon.png';

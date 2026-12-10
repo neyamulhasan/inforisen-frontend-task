@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import bgAmbientGlow from '../assets/images/bg-ambient-glow.png';
+import bgAmbientGlow from '../assets/images/bg-ambient-glow.webp';
 import highQualityIcon from '../assets/icons/high-quality-engagements.png';
 import wideRangeIcon from '../assets/icons/wide-range-of-services.png';
 import dashboardIcon from '../assets/icons/user-friendly-dashboard.png';

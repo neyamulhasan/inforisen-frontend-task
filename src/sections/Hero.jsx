@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Lock } from 'lucide-react';
-import bgGlobeStripes from '../assets/images/bg-globe-stripes.png';
-import heroImage from '../assets/illustrations/hero-image.png';
+import bgGlobeStripes from '../assets/images/bg-globe-stripes.webp';
+import heroImage from '../assets/illustrations/hero-image.webp';
 import Button from '../components/Button';
 
 export default function Hero({ onOpenModal, warmGlow }) {

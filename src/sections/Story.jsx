@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Lock } from 'lucide-react';
 import bgHeroGrid from '../assets/images/bg-hero-grid.svg';
-import paymentBitcoinRings from '../assets/illustrations/payment-bitcoin-rings.png';
+import paymentBitcoinRings from '../assets/illustrations/payment-bitcoin-rings.webp';
 import Button from '../components/Button';
 import SectionHeader from '../components/SectionHeader';
 
