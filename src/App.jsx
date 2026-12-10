@@ -13,6 +13,12 @@ import Advantages from './sections/Advantages';
 import BeneficiariesAccordion from './sections/BeneficiariesAccordion';
 import AffiliatePanel from './sections/AffiliatePanel';
 import ReviewPlatforms from './sections/ReviewPlatforms';
+import Testimonials from './sections/Testimonials';
+import CountriesTimeline from './sections/CountriesTimeline';
+import FAQ from './sections/FAQ';
+import Blog from './sections/Blog';
+import PaymentGateways from './sections/PaymentGateways';
+import Footer from './sections/Footer';
 
 export default function App() {
   const [modal, setModal] = useState(null);
@@ -38,7 +44,13 @@ export default function App() {
           <BeneficiariesAccordion onOpenModal={setModal} />
           <AffiliatePanel onOpenModal={setModal} />
           <ReviewPlatforms />
+          <Testimonials />
+          <CountriesTimeline />
+          <FAQ onOpenModal={setModal} />
+          <Blog onOpenModal={setModal} />
+          <PaymentGateways />
         </main>
+        <Footer onOpenModal={setModal} />
         <ActionModal modal={modal} onClose={() => setModal(null)} />
       </div>
     </MotionConfig>
