@@ -8,7 +8,6 @@ import {
   Users,
   UsersRound,
 } from 'lucide-react';
-import bgAmbientGlow from '../assets/images/bg-ambient-glow.webp';
 import Button from '../components/Button';
 import { FourPointStar } from '../components/SparkleOrnament';
 
@@ -24,24 +23,40 @@ const STATS = [
 export default function GlobalStats({ onOpenModal }) {
   return (
     <section id="global-platform" className="relative overflow-hidden bg-black pt-14 pb-12 lg:pt-20 lg:pb-16">
-      {/* Subtle scattered orange stars from Figma */}
+      {/* Subtle scattered orange stars matching Figma */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <FourPointStar className="absolute left-[13%] top-[5%] h-3.5 w-3.5 text-[#ff7a2a]/65" />
-        <FourPointStar className="absolute left-[52%] top-[2%] h-3 w-3 text-[#ff7a2a]/70" />
-        <FourPointStar className="absolute right-[7%] top-[10%] h-3 w-3 text-[#ff7a2a]/65" />
-        <FourPointStar className="absolute left-[7%] top-[30%] h-4 w-4 text-[#ff7a2a]/65" />
-        <FourPointStar className="absolute left-[26%] top-[35%] h-8 w-8 text-[#ff7a2a]/45" />
-        <FourPointStar className="absolute right-[25%] top-[18%] h-4 w-4 text-[#ff7a2a]/45" />
+        <FourPointStar className="absolute left-[13%] top-[6%] h-3 w-3 text-[#ff8840]/65" />
+        <FourPointStar className="absolute left-[52%] top-[2%] h-3 w-3 text-[#ff8840]/70" />
+        <FourPointStar className="absolute right-[7%] top-[10%] h-3 w-3 text-[#ff8840]/65" />
+        <FourPointStar className="absolute left-[7%] top-[30%] h-3.5 w-3.5 text-[#ff8840]/60" />
+        <FourPointStar className="absolute left-[38%] top-[19%] h-3.5 w-3.5 text-[#ff8840]/55" />
+        <FourPointStar className="absolute left-[26%] top-[34%] h-8 w-8 text-[#f4965b]/90" />
+        <FourPointStar className="absolute right-[26%] top-[16%] h-3.5 w-3.5 text-[#ff8840]/50" />
       </div>
 
-      {/* Warm side ambient glow behind the stats grid */}
-      <div className="pointer-events-none absolute inset-x-0 top-[24%] flex justify-center" aria-hidden="true">
-        <img
-          src={bgAmbientGlow}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="h-[680px] w-full max-w-[1920px] object-cover object-center opacity-95"
+      {/* Symmetrical feathered burnt-orange diagonal side beams behind stats grid (zero hard horizontal seam) */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-[26%] mx-auto h-[520px] max-w-[1920px]"
+        style={{
+          maskImage: 'linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%)',
+          WebkitMaskImage:
+            'linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%)',
+        }}
+        aria-hidden="true"
+      >
+        <div
+          className="absolute -left-24 top-1/2 h-[440px] w-[58%] -translate-y-1/2 opacity-90 blur-[70px]"
+          style={{
+            background:
+              'radial-gradient(ellipse 70% 58% at 15% 52%, rgba(196, 94, 32, 0.58) 0%, rgba(132, 56, 14, 0.34) 45%, transparent 78%)',
+          }}
+        />
+        <div
+          className="absolute -right-24 top-1/2 h-[440px] w-[58%] -translate-y-1/2 opacity-90 blur-[70px]"
+          style={{
+            background:
+              'radial-gradient(ellipse 70% 58% at 85% 52%, rgba(196, 94, 32, 0.58) 0%, rgba(132, 56, 14, 0.34) 45%, transparent 78%)',
+          }}
         />
       </div>
 
@@ -63,7 +78,7 @@ export default function GlobalStats({ onOpenModal }) {
               #1 Global Growth Platform
             </h2>
 
-            <p className="mt-2.5 max-w-[560px] font-mono text-[22px] font-normal leading-[1.35] text-white sm:text-[28px] lg:text-[32px]">
+            <p className="mt-2.5 max-w-[600px] font-mono text-[22px] font-normal leading-[1.35] text-white sm:text-[28px] lg:text-[31px]">
               Join us today, and let&apos;s take your social media expertise to the next level!
             </p>
           </motion.div>
@@ -73,7 +88,7 @@ export default function GlobalStats({ onOpenModal }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.45, delay: 0.08 }}
-            className="lg:col-span-5 lg:pt-10"
+            className="lg:col-span-5 lg:pt-8"
           >
             <p className="max-w-[460px] text-[13.5px] leading-[1.68] text-white/75 sm:text-[14px]">
               We started as a wholesale SMM panel built for resellers. We grew into a platform trusted by
@@ -94,8 +109,8 @@ export default function GlobalStats({ onOpenModal }) {
           </motion.div>
         </div>
 
-        {/* Stats Cards (4 on row 1, 2 centered on row 2 aligned with container-main) */}
-        <div className="mt-14 flex flex-wrap justify-center gap-5">
+        {/* Stats Cards (4 on row 1, 2 centered on row 2 in centered 980px cluster matching Figma) */}
+        <div className="mx-auto mt-16 flex max-w-[980px] flex-wrap justify-center gap-5">
           {STATS.map(({ label, value, Icon }, index) => (
             <motion.div
               key={label}
@@ -106,7 +121,7 @@ export default function GlobalStats({ onOpenModal }) {
               whileHover={{ y: -4, borderColor: 'rgba(255, 122, 42, 0.7)' }}
               className={`${
                 index % 2 === 0 ? 'stats-card-right-glow' : 'stats-card-left-glow'
-              } flex w-full flex-col items-center justify-center rounded-[12px] px-4 py-7 text-center backdrop-blur-[2px] transition-colors duration-200 sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)]`}
+              } flex min-h-[146px] w-full flex-col items-center justify-center rounded-[12px] px-4 py-7 text-center transition-colors duration-200 sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)]`}
             >
               <Icon className="h-8 w-8 text-[#ff7a2a] stroke-[1.55]" />
               <span className="mt-3 text-[12px] font-medium text-white/75">{label}</span>

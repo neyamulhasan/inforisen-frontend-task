@@ -172,22 +172,22 @@ export default function Footer({ onOpenModal }) {
 
       {/* Giant Bottom Horizon Watermark */}
       <div
-        className="relative mt-10 flex h-[200px] w-full items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_top,rgba(56,28,11,0.52)_0%,transparent_70%)] sm:h-[260px] lg:h-[290px]"
+        className="relative mt-10 flex h-[200px] w-full items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_top,rgba(56,28,11,0.45)_0%,transparent_72%)] sm:h-[260px] lg:h-[290px]"
         aria-hidden="true"
       >
-        {/* Warm central sunrise glow */}
-        <div className="absolute -bottom-8 left-1/2 h-52 w-[620px] -translate-x-1/2 rounded-full bg-[#ff8c38]/32 blur-[85px]" />
+        {/* Warm central sunrise glow rising cleanly from bottom */}
+        <div className="absolute -bottom-10 left-1/2 h-56 w-[640px] -translate-x-1/2 rounded-full bg-[#ff9b4e]/35 blur-[90px]" />
 
         <span className="select-none font-sans text-[62px] font-extrabold leading-none tracking-tight text-outline-inforisen drop-shadow-[0_0_24px_rgba(255,140,56,0.35)] sm:text-[136px] lg:text-[200px]">
           Inforisen
         </span>
 
-        {/* Horizontal glass-shutter horizon bars across bottom half */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] border-t border-white/15 bg-black/55 backdrop-blur-[3px]">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(255,220,185,0.68)_0%,rgba(255,140,56,0.28)_38%,transparent_72%)]" />
+        {/* Horizontal translucent frosted glass slats across bottom half (no dark cut band) */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] bg-white/[0.015] backdrop-blur-[4px]">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_95%_at_50%_100%,rgba(255,224,192,0.52)_0%,rgba(255,145,62,0.2)_42%,transparent_75%)]" />
           <div className="relative grid h-full grid-rows-5">
             {[0, 1, 2, 3, 4].map((row) => (
-              <div key={row} className="border-b border-white/[0.09]" />
+              <div key={row} className="border-t border-white/[0.08]" />
             ))}
           </div>
         </div>

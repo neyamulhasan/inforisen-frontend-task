@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import bgAmbientGlow from '../assets/images/bg-ambient-glow.webp';
 import highQualityIcon from '../assets/icons/high-quality-engagements.png';
 import wideRangeIcon from '../assets/icons/wide-range-of-services.png';
 import dashboardIcon from '../assets/icons/user-friendly-dashboard.png';
@@ -73,16 +72,26 @@ const ADVANTAGES = [
 export default function Advantages({ onOpenModal }) {
   return (
     <section id="advantages" className="relative overflow-hidden bg-black py-20 lg:py-24">
-      {/* Ambient warm side + center radial glow behind cards */}
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
-        <img
-          src={bgAmbientGlow}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full max-w-[1920px] object-cover object-center opacity-95"
+      {/* Feathered burnt-amber outer & mid-grid ambient glow matching Figma */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          maskImage: 'linear-gradient(to bottom, transparent 0%, black 18%, black 85%, transparent 100%)',
+          WebkitMaskImage:
+            'linear-gradient(to bottom, transparent 0%, black 18%, black 85%, transparent 100%)',
+        }}
+        aria-hidden="true"
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            background: [
+              'radial-gradient(ellipse 46% 52% at 6% 48%, rgba(164, 78, 24, 0.52) 0%, rgba(102, 46, 12, 0.24) 48%, transparent 78%)',
+              'radial-gradient(ellipse 46% 52% at 94% 48%, rgba(164, 78, 24, 0.52) 0%, rgba(102, 46, 12, 0.24) 48%, transparent 78%)',
+              'radial-gradient(ellipse 52% 28% at 50% 42%, rgba(154, 74, 22, 0.34) 0%, transparent 72%)',
+            ].join(', '),
+          }}
         />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_54%,rgba(165,82,26,0.34)_0%,rgba(84,38,10,0.16)_46%,transparent_72%)]" />
       </div>
 
       <div className="container-main relative z-10">
@@ -99,30 +108,38 @@ export default function Advantages({ onOpenModal }) {
           subtitle="Every order you place on our premium SMM panel comes backed by quality delivery, competitive pricing, and support that keeps your campaigns running without interruption."
         />
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {ADVANTAGES.map((item, idx) => (
-            <motion.article
-              key={item.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.4, delay: (idx % 3) * 0.06 }}
-              whileHover={{ y: -4, borderColor: 'rgba(255, 122, 42, 0.72)' }}
-              className="flex flex-col rounded-[16px] border border-[#d8945c]/32 bg-[#0a0604]/56 p-7 backdrop-blur-[2px] transition-colors duration-200 sm:p-8"
-            >
-              <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-white/10 bg-[#1a1410]/90 p-2.5 shadow-inner">
-                <img src={item.icon} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain" />
-              </div>
+        <div className="mx-auto mt-12 grid max-w-[1220px] grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {ADVANTAGES.map((item, idx) => {
+            const isCenterCol = idx % 3 === 1;
+            return (
+              <motion.article
+                key={item.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.4, delay: (idx % 3) * 0.06 }}
+                whileHover={{ y: -4, borderColor: 'rgba(255, 122, 42, 0.72)' }}
+                style={{
+                  background: isCenterCol
+                    ? 'linear-gradient(180deg, rgba(64, 34, 15, 0.78) 0%, rgba(18, 10, 5, 0.92) 55%, rgba(6, 4, 3, 0.96) 100%)'
+                    : 'linear-gradient(180deg, rgba(8, 5, 3, 0.95) 0%, rgba(22, 12, 6, 0.88) 48%, rgba(62, 32, 14, 0.76) 100%)',
+                }}
+                className="flex flex-col rounded-[16px] border border-[#d8894e]/40 p-7 transition-colors duration-200 sm:p-8"
+              >
+                <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-[#d8894e]/35 bg-[#19120d]/90 p-2.5 shadow-inner">
+                  <img src={item.icon} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain" />
+                </div>
 
-              <h3 className="mt-6 text-[17.5px] font-semibold leading-snug text-[#ff7a2a] sm:text-[18.5px]">
-                {item.title}
-              </h3>
+                <h3 className="mt-6 text-[17.5px] font-semibold leading-snug text-[#ff7a2a] sm:text-[18.5px]">
+                  {item.title}
+                </h3>
 
-              <p className="mt-3 text-[13px] leading-[1.68] text-white/75">
-                {item.description}
-              </p>
-            </motion.article>
-          ))}
+                <p className="mt-3 text-[13px] leading-[1.68] text-white/75">
+                  {item.description}
+                </p>
+              </motion.article>
+            );
+          })}
         </div>
 
         <div className="mt-12 flex justify-center">
