@@ -157,7 +157,7 @@ export default function Services({ onOpenModal }) {
   const activePlatform = PLATFORMS.find((p) => p.id === activeId) || PLATFORMS[0];
 
   return (
-    <section id="services" className="relative overflow-hidden bg-black py-20 lg:py-24">
+    <section id="services" className="relative overflow-hidden bg-black pt-20 pb-12 lg:pt-24 lg:pb-14">
       {/* Subtle dark floral background */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <img

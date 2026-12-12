@@ -57,15 +57,17 @@ const STEPS = [
 export default function HowItWorks({ onOpenModal }) {
   return (
     <section id="how-it-works" className="relative overflow-hidden bg-black py-20 lg:py-24">
-      {/* Subtle bronze globe network vector backdrop */}
+      {/* Subtle bronze/orange globe network vector backdrop */}
       <div
-        className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-22"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.22]"
         aria-hidden="true"
       >
         <img
           src={globeNetworkSvg}
           alt=""
-          className="mt-20 w-full max-w-[920px] select-none object-contain hue-rotate-[-12deg] saturate-150 brightness-75"
+          loading="lazy"
+          decoding="async"
+          className="mt-20 w-full max-w-[1080px] select-none object-contain saturate-[0.9]"
         />
       </div>
 
@@ -81,7 +83,7 @@ export default function HowItWorks({ onOpenModal }) {
           }
         />
 
-        <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-8 pl-3 sm:pl-4 md:grid-cols-2">
+        <div className="mt-14 grid grid-cols-1 gap-x-12 gap-y-8 pl-3.5 sm:pl-4 md:grid-cols-2 lg:gap-x-14">
           {STEPS.map((step, index) => (
             <motion.div
               key={step.title}
@@ -90,21 +92,27 @@ export default function HowItWorks({ onOpenModal }) {
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.4, delay: index * 0.06 }}
               whileHover={{ y: -3, borderColor: 'rgba(255, 122, 42, 0.6)' }}
-              className="diamond-pattern relative rounded-[18px] border border-[#d8945c]/30 bg-[#141212]/90 p-7 pl-9 transition-colors duration-200 sm:p-8 sm:pl-11"
+              className="diamond-pattern relative rounded-[14px] border border-[#d8945c]/28 py-7 pl-9 pr-7 backdrop-blur-[2px] transition-colors duration-200 sm:py-7 sm:pl-10 sm:pr-8"
             >
-              {/* Hanging Roman numeral badge */}
-              <div className="btn-primary-gradient absolute -left-4 top-8 flex h-9 w-9 items-center justify-center rounded-[8px] font-mono text-[14px] font-bold text-white shadow-[0_0_16px_rgba(255,122,42,0.5)]">
+              {/* Hanging Roman numeral badge aligned vertically with heading */}
+              <div className="btn-primary-gradient absolute -left-3.5 top-7 flex h-7 w-7 items-center justify-center rounded-[5px] font-mono text-[12px] font-bold text-white shadow-[0_0_14px_rgba(255,122,42,0.5)]">
                 {step.numeral}
               </div>
 
-              <h3 className="text-[20px] font-semibold text-white">{step.title}</h3>
-              <p className="mt-2.5 max-w-[440px] text-[14px] leading-[1.65] text-white/70">
+              <h3 className="text-[19px] font-semibold leading-[28px] text-white sm:text-[20px]">
+                {step.title}
+              </h3>
+              <p className="mt-2.5 max-w-[440px] text-[13.5px] leading-[1.6] text-white/70">
                 {step.description}
               </p>
 
-              <div className="mt-6">
+              <div className="mt-5">
                 {step.href ? (
-                  <Button variant={step.variant} href={step.href}>
+                  <Button
+                    variant={step.variant}
+                    href={step.href}
+                    className="!px-5 !py-2.5 !text-[13px] !rounded-[8px]"
+                  >
                     {step.ctaLabel}
                   </Button>
                 ) : (
@@ -113,6 +121,7 @@ export default function HowItWorks({ onOpenModal }) {
                     icon={step.icon}
                     iconPosition={step.iconPosition}
                     onClick={() => onOpenModal({ type: step.action })}
+                    className="!px-5 !py-2.5 !text-[13px] !rounded-[8px]"
                   >
                     {step.ctaLabel}
                   </Button>
