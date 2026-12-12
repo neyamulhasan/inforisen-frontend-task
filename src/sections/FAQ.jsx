@@ -50,10 +50,12 @@ export default function FAQ({ onOpenModal }) {
         <img
           src={faqBg}
           alt=""
-          className="h-full w-full object-cover object-left opacity-80"
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-left opacity-95"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,5,7,0.35)_0%,rgba(7,5,7,0.86)_48%,rgba(7,5,7,0.96)_100%)]" />
-        <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/70 to-transparent" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,5,7,0.18)_0%,rgba(7,5,7,0.72)_50%,rgba(7,5,7,0.88)_100%)]" />
+        <div className="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-black/60 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black to-transparent" />
       </div>
 
@@ -63,6 +65,7 @@ export default function FAQ({ onOpenModal }) {
             <SectionHeader
               align="left"
               badge="Frequently Asked Question"
+              titleClassName="!text-[24px] sm:!text-[28px] xl:!text-[31px]"
               title={
                 <>
                   <span className="text-[#ff7a2a]">Most Asked Questions</span>
@@ -78,6 +81,7 @@ export default function FAQ({ onOpenModal }) {
                 icon={ArrowUpRight}
                 iconPosition="right"
                 onClick={() => onOpenModal({ type: 'contact' })}
+                className="min-w-[170px]"
               >
                 Contact Us
               </Button>

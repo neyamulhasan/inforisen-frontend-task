@@ -74,11 +74,12 @@ export default function CountriesTimeline() {
   return (
     <section
       id="countries"
-      className="relative overflow-hidden bg-[linear-gradient(180deg,#2c1607_0%,#150a03_28%,#060301_58%,#2b1506_100%)] py-20 lg:py-24"
+      className="relative overflow-hidden bg-[radial-gradient(ellipse_at_top_left,rgba(98,48,16,0.68)_0%,transparent_52%),radial-gradient(ellipse_at_bottom_right,rgba(98,48,16,0.68)_0%,transparent_52%),linear-gradient(180deg,#1a0c04_0%,#080402_50%,#190b03_100%)] py-20 lg:py-24"
     >
       <div className="container-main relative z-10">
         <SectionHeader
           badge="SMM Panel Provider"
+          titleClassName="!text-[25px] sm:!text-[30px] lg:!text-[33px]"
           title={
             <>
               Best SMM Panel Provider <span className="text-[#ff7a2a]">By Countries</span>
@@ -91,11 +92,11 @@ export default function CountriesTimeline() {
         <div className="relative mx-auto mt-16 max-w-[1120px]">
           {/* Center vertical timeline spine (Desktop) */}
           <div
-            className="pointer-events-none absolute bottom-10 left-1/2 top-10 hidden w-[2px] -translate-x-1/2 bg-gradient-to-b from-[#e4a664]/60 via-[#ff7a2a] to-[#e4a664]/60 md:block"
+            className="pointer-events-none absolute bottom-12 left-1/2 top-12 hidden w-[2px] -translate-x-1/2 bg-gradient-to-b from-[#e4a664]/65 via-[#ff7a2a] to-[#e4a664]/65 md:block"
             aria-hidden="true"
           />
 
-          <div className="space-y-8 md:space-y-4">
+          <div className="space-y-8 md:space-y-0">
             {COUNTRIES.map((item, idx) => {
               const isLeft = item.side === 'left';
               return (
@@ -105,7 +106,9 @@ export default function CountriesTimeline() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ duration: 0.45, delay: idx * 0.06 }}
-                  className="relative grid grid-cols-1 items-center md:grid-cols-12"
+                  className={`relative grid grid-cols-1 items-center md:grid-cols-12 ${
+                    idx > 0 ? 'md:-mt-4' : ''
+                  }`}
                 >
                   {/* Node dot + dotted connector (Desktop) */}
                   <div
@@ -130,12 +133,12 @@ export default function CountriesTimeline() {
                     }
                   >
                     <div className="relative">
-                      {/* Outer timeline-facing bracket accent */}
+                      {/* Outer timeline-facing bracket accent with smooth fade out */}
                       <div
-                        className={`pointer-events-none absolute -inset-y-2.5 hidden w-24 rounded-2xl border-y-2 border-[#e4a664]/55 md:block ${
+                        className={`pointer-events-none absolute -inset-y-2.5 hidden w-32 rounded-2xl border-y-2 border-[#e4a664]/60 md:block ${
                           isLeft
-                            ? '-right-3 border-r-2 rounded-l-none'
-                            : '-left-3 border-l-2 rounded-r-none'
+                            ? '-right-3 border-r-2 rounded-l-none [mask-image:linear-gradient(to_left,black_30%,transparent_100%)]'
+                            : '-left-3 border-l-2 rounded-r-none [mask-image:linear-gradient(to_right,black_30%,transparent_100%)]'
                         }`}
                         aria-hidden="true"
                       />

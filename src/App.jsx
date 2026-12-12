@@ -44,6 +44,7 @@ export default function App() {
           <BeneficiariesAccordion onOpenModal={setModal} />
           <AffiliatePanel onOpenModal={setModal} />
           <ReviewPlatforms />
+          <KeyFeatures id="features-overview" />
           <Testimonials />
           <CountriesTimeline />
           <FAQ onOpenModal={setModal} />

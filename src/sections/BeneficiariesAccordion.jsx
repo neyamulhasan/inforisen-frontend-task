@@ -64,9 +64,11 @@ export default function BeneficiariesAccordion({ onOpenModal }) {
             <SectionHeader
               align="left"
               badge="Who can benefit"
+              titleClassName="!text-[24px] sm:!text-[28px] xl:!text-[31px]"
               title={
                 <>
-                  <span className="text-[#ff7a2a]">Who Can Benefit</span> From Our SMM Services?
+                  <span className="text-[#ff7a2a]">Who Can Benefit</span> From
+                  <br className="hidden sm:inline" /> Our SMM Services?
                 </>
               }
               subtitle="From solo creators to large agencies, our panel serves anyone who needs faster, more reliable social media growth at a price that makes sense for their budget."
@@ -77,6 +79,7 @@ export default function BeneficiariesAccordion({ onOpenModal }) {
                 icon={ArrowUpRight}
                 iconPosition="right"
                 onClick={() => onOpenModal({ type: 'signup' })}
+                className="min-w-[165px]"
               >
                 Don&apos;t Wait
               </Button>

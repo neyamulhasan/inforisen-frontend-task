@@ -65,6 +65,7 @@ export default function PaymentOrbit({ onOpenModal }) {
               icon={ArrowUpRight}
               iconPosition="right"
               onClick={() => onOpenModal({ type: 'signup' })}
+              className="min-w-[205px]"
             >
               Create An Account
             </Button>

@@ -52,7 +52,7 @@ const FEATURE_SLIDES = [
   ],
 ];
 
-export default function KeyFeatures() {
+export default function KeyFeatures({ id = 'features' }) {
   const [slideIndex, setSlideIndex] = useState(0);
   const currentCards = FEATURE_SLIDES[slideIndex];
 
@@ -65,7 +65,7 @@ export default function KeyFeatures() {
   };
 
   return (
-    <section id="features" className="relative overflow-hidden bg-black py-20 lg:py-24">
+    <section id={id} className="relative overflow-hidden bg-black py-20 lg:py-24">
       {/* Subtle warm radial glow on left & right sides */}
       <div
         className="pointer-events-none absolute -left-40 top-1/2 h-[480px] w-[480px] -translate-y-1/2 rounded-full bg-[#ff7a2a]/12 blur-[130px]"
@@ -79,6 +79,7 @@ export default function KeyFeatures() {
       <div className="container-main relative z-10">
         <SectionHeader
           badge="Key Features"
+          titleClassName="!text-[25px] sm:!text-[30px] lg:!text-[33px]"
           title={
             <>
               Key Features of <span className="text-[#ff7a2a]">Our SMM Panel</span>
@@ -94,7 +95,7 @@ export default function KeyFeatures() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -18 }}
             transition={{ duration: 0.25 }}
-            className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3"
+            className="mx-auto mt-12 grid max-w-[1220px] grid-cols-1 gap-6 lg:grid-cols-3"
           >
             {currentCards.map((card) => (
               <motion.div

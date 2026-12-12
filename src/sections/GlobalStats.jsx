@@ -23,7 +23,7 @@ const STATS = [
 
 export default function GlobalStats({ onOpenModal }) {
   return (
-    <section id="global-platform" className="relative overflow-hidden bg-black pt-14 pb-20 lg:pt-20 lg:pb-24">
+    <section id="global-platform" className="relative overflow-hidden bg-black pt-14 pb-12 lg:pt-20 lg:pb-16">
       {/* Subtle scattered orange stars from Figma */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <FourPointStar className="absolute left-[13%] top-[5%] h-3.5 w-3.5 text-[#ff7a2a]/65" />
@@ -39,7 +39,9 @@ export default function GlobalStats({ onOpenModal }) {
         <img
           src={bgAmbientGlow}
           alt=""
-          className="h-[520px] w-full max-w-[1920px] object-cover opacity-90"
+          loading="lazy"
+          decoding="async"
+          className="h-[520px] w-full max-w-[1920px] object-cover opacity-95"
         />
       </div>
 
@@ -53,15 +55,15 @@ export default function GlobalStats({ onOpenModal }) {
             transition={{ duration: 0.45 }}
             className="lg:col-span-7"
           >
-            <span className="inline-block rounded-md border border-[#ff7a2a]/40 bg-[#231f20]/90 px-4 py-1.5 font-mono text-[12px] font-medium tracking-wide text-[#ff8d44]">
+            <span className="inline-block rounded-md border border-[#ff7a2a]/40 bg-[#231f20]/90 px-4 py-1.5 font-mono text-[11.5px] font-medium tracking-wide text-[#ff8d44]">
               Global Leader in SMM
             </span>
 
-            <h2 className="mt-5 font-mono text-[26px] font-medium leading-snug text-[#ff7a2a] sm:text-[32px] lg:text-[34px]">
+            <h2 className="mt-4 font-mono text-[24px] font-medium leading-snug text-[#ff7a2a] sm:text-[30px] lg:text-[32px]">
               #1 Global Growth Platform
             </h2>
 
-            <p className="mt-3 max-w-[580px] font-mono text-[24px] font-normal leading-[1.35] text-white sm:text-[30px] lg:text-[34px]">
+            <p className="mt-2.5 max-w-[560px] font-mono text-[22px] font-normal leading-[1.35] text-white sm:text-[28px] lg:text-[32px]">
               Join us today, and let&apos;s take your social media expertise to the next level!
             </p>
           </motion.div>
@@ -71,9 +73,9 @@ export default function GlobalStats({ onOpenModal }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.45, delay: 0.08 }}
-            className="lg:col-span-5 lg:pt-11"
+            className="lg:col-span-5 lg:pt-10"
           >
-            <p className="text-[14px] leading-[1.7] text-white/75 sm:text-[15px]">
+            <p className="max-w-[460px] text-[13.5px] leading-[1.68] text-white/75 sm:text-[14px]">
               We started as a wholesale SMM panel built for resellers. We grew into a platform trusted by
               creators, agencies, and brands across 20+ countries, with one dashboard, fast delivery, and
               pricing that actually leaves room for profit.
@@ -84,6 +86,7 @@ export default function GlobalStats({ onOpenModal }) {
                 icon={ArrowUpRight}
                 iconPosition="right"
                 onClick={() => onOpenModal({ type: 'contact' })}
+                className="min-w-[175px]"
               >
                 Get In Touch
               </Button>
@@ -92,7 +95,7 @@ export default function GlobalStats({ onOpenModal }) {
         </div>
 
         {/* Stats Cards (4 on row 1, 2 centered on row 2) */}
-        <div className="mt-16 flex flex-wrap justify-center gap-5">
+        <div className="mx-auto mt-14 flex max-w-[1260px] flex-wrap justify-center gap-5">
           {STATS.map(({ label, value, Icon }, index) => (
             <motion.div
               key={label}
@@ -101,25 +104,30 @@ export default function GlobalStats({ onOpenModal }) {
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.4, delay: index * 0.05 }}
               whileHover={{ y: -4, borderColor: 'rgba(255, 122, 42, 0.7)' }}
-              className="stats-card-surface flex w-full flex-col items-center justify-center rounded-[14px] px-5 py-8 text-center transition-colors duration-200 sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)]"
+              className="stats-card-surface flex w-full flex-col items-center justify-center rounded-[12px] px-4 py-6 text-center transition-colors duration-200 sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)]"
             >
-              <Icon className="h-9 w-9 text-[#ff7a2a] stroke-[1.6]" />
-              <span className="mt-4 text-[13px] font-medium text-white/85">{label}</span>
-              <span className="mt-1.5 text-[26px] font-bold tracking-tight text-[#ff7a2a] sm:text-[28px]">
+              <Icon className="h-8 w-8 text-[#ff7a2a] stroke-[1.55]" />
+              <span className="mt-3 text-[12px] font-medium text-white/75">{label}</span>
+              <span className="mt-1 text-[23px] font-bold tracking-tight text-[#ff7a2a] sm:text-[25px]">
                 {value}
               </span>
             </motion.div>
           ))}
         </div>
 
-        <div className="mt-12 flex justify-center">
-          <Button href="#services" icon={ArrowUpRight} iconPosition="right">
+        <div className="mt-11 flex justify-center">
+          <Button
+            href="#services"
+            icon={ArrowUpRight}
+            iconPosition="right"
+            className="min-w-[220px]"
+          >
             Starting Prices
           </Button>
         </div>
       </div>
 
-      <div className="section-divider mt-20" />
+      <div className="section-divider mt-14" />
     </section>
   );
 }

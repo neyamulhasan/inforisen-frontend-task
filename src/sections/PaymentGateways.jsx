@@ -60,11 +60,13 @@ function GatewayTile({ method }) {
   return (
     <motion.div
       whileHover={{ y: -2, borderColor: 'rgba(255, 122, 42, 0.7)' }}
-      className="flex h-[68px] items-center justify-center rounded-[10px] border border-[#d8945c]/25 bg-[linear-gradient(135deg,#090705_0%,#1c1008_45%,#080605_100%)] p-3 transition-colors duration-200 sm:h-[74px]"
+      className="flex h-[68px] items-center justify-center rounded-[10px] border border-[#d8945c]/30 bg-[linear-gradient(125deg,#070402_18%,#221107_38%,#080503_54%,#221107_72%,#070402_90%)] p-3 transition-colors duration-200 sm:h-[74px]"
     >
       <img
         src={method.logo}
         alt={method.name}
+        loading="lazy"
+        decoding="async"
         className="max-h-10 max-w-[85%] object-contain"
       />
     </motion.div>
@@ -76,12 +78,14 @@ export default function PaymentGateways() {
     <section id="gateways" className="relative overflow-hidden bg-black pt-10 pb-20 lg:pb-24">
       <div className="container-main relative z-10 space-y-16">
         {/* Verified by Pay Station */}
-        <div className="relative rounded-[18px] border border-[#ff7a2a]/65 bg-black px-5 pb-7 pt-11 sm:px-9 sm:pb-9 sm:pt-12">
-          <div className="absolute -top-8 left-6 flex items-center bg-black px-4 sm:left-14">
+        <div className="relative rounded-[18px] border border-[#ff7a2a]/65 bg-black px-5 pb-7 pt-12 sm:px-9 sm:pb-9 sm:pt-14">
+          <div className="absolute -top-9 left-6 flex items-center bg-black px-4 sm:left-14">
             <img
               src={payStationLogo}
               alt="Verified by Pay Station"
-              className="h-14 w-auto object-contain"
+              loading="lazy"
+              decoding="async"
+              className="h-16 w-auto object-contain"
             />
           </div>
 
@@ -98,7 +102,9 @@ export default function PaymentGateways() {
             <img
               src={payWithEpsLogo}
               alt="Pay With EPS"
-              className="h-10 w-auto object-contain sm:h-11"
+              loading="lazy"
+              decoding="async"
+              className="h-11 w-auto object-contain sm:h-12"
             />
           </div>
 

@@ -74,17 +74,21 @@ export default function Advantages({ onOpenModal }) {
   return (
     <section id="advantages" className="relative overflow-hidden bg-black py-20 lg:py-24">
       {/* Ambient warm glow behind cards */}
-      <div className="pointer-events-none absolute inset-x-0 top-[22%] flex justify-center" aria-hidden="true">
+      <div className="pointer-events-none absolute inset-x-0 top-[18%] flex justify-center" aria-hidden="true">
         <img
           src={bgAmbientGlow}
           alt=""
-          className="h-[900px] w-full max-w-[1920px] object-cover opacity-85"
+          loading="lazy"
+          decoding="async"
+          className="h-[980px] w-full max-w-[1920px] object-cover opacity-95"
         />
       </div>
 
       <div className="container-main relative z-10">
         <SectionHeader
           badge="The key Power"
+          className="!max-w-[1080px]"
+          titleClassName="!text-[24px] sm:!text-[28px] xl:!text-[31px]"
           title={
             <>
               Advantages of Using{' '}
@@ -94,7 +98,7 @@ export default function Advantages({ onOpenModal }) {
           subtitle="Every order you place on our premium SMM panel comes backed by quality delivery, competitive pricing, and support that keeps your campaigns running without interruption."
         />
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto mt-12 grid max-w-[1160px] grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {ADVANTAGES.map((item, idx) => (
             <motion.article
               key={item.title}
@@ -103,17 +107,17 @@ export default function Advantages({ onOpenModal }) {
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.4, delay: (idx % 3) * 0.06 }}
               whileHover={{ y: -4, borderColor: 'rgba(255, 122, 42, 0.72)' }}
-              className="flex flex-col rounded-[18px] border border-[#d8945c]/32 bg-[linear-gradient(155deg,rgba(62,32,14,0.52)_0%,rgba(14,10,8,0.92)_52%,rgba(44,24,11,0.58)_100%)] p-7 transition-colors duration-200 sm:p-8"
+              className="flex flex-col rounded-[16px] border border-[#d8945c]/32 bg-[#140d08]/72 p-7 backdrop-blur-[2px] transition-colors duration-200 sm:p-8"
             >
               <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-white/10 bg-[#1a1410]/90 p-2.5 shadow-inner">
-                <img src={item.icon} alt="" className="h-full w-full object-contain" />
+                <img src={item.icon} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain" />
               </div>
 
               <h3 className="mt-6 text-[17.5px] font-semibold leading-snug text-[#ff7a2a] sm:text-[18.5px]">
                 {item.title}
               </h3>
 
-              <p className="mt-3 text-[13.5px] leading-[1.68] text-white/75">
+              <p className="mt-3 text-[13px] leading-[1.68] text-white/75">
                 {item.description}
               </p>
             </motion.article>
@@ -125,6 +129,7 @@ export default function Advantages({ onOpenModal }) {
             icon={ArrowUpRight}
             iconPosition="right"
             onClick={() => onOpenModal({ type: 'signup' })}
+            className="min-w-[165px]"
           >
             Buy Now
           </Button>

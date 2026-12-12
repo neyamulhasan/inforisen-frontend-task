@@ -163,14 +163,18 @@ export default function Services({ onOpenModal }) {
         <img
           src={bgFloralPattern}
           alt=""
-          className="h-full w-full object-cover opacity-55 mix-blend-lighten"
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover opacity-80"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-black/45 to-black" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/25 to-black/85" />
       </div>
 
       <div className="container-main relative z-10">
         <SectionHeader
           badge="SMM Panel Services"
+          className="!max-w-[1080px]"
+          titleClassName="!text-[24px] sm:!text-[28px] xl:!text-[31px]"
           title={
             <>
               Our Affordable <span className="text-[#ff7a2a]">SMM Panel Services</span> for Your Brand
@@ -180,36 +184,57 @@ export default function Services({ onOpenModal }) {
           subtitle="Our social media marketing panel services cover every major platform at prices starting at $0.01. Resellers, creators, and businesses use our panel to grow their follower base, increase engagement, and drive conversions without overspending on social media marketing."
         />
 
-        {/* 13 Platform Filter Tabs */}
-        <div
-          className="mx-auto mt-12 flex max-w-[1160px] flex-wrap items-center justify-center gap-3 sm:gap-4"
-          role="tablist"
-          aria-label="Social media platforms"
-        >
-          {PLATFORMS.map((platform) => {
-            const isActive = platform.id === activeId;
-            return (
-              <button
-                key={platform.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setActiveId(platform.id)}
-                className={`inline-flex items-center gap-2.5 rounded-[10px] px-4 py-2.5 text-[13.5px] font-medium transition-all duration-200 cursor-pointer sm:min-w-[144px] sm:justify-center ${
-                  isActive
-                    ? 'btn-primary-gradient text-white'
-                    : 'border border-[#d8945c]/30 bg-[#141110]/90 text-white/85 hover:border-[#ff7a2a]/70 hover:text-white'
-                }`}
-              >
-                <img src={platform.icon} alt="" className="h-5 w-5 shrink-0 object-contain" />
-                <span>{platform.label}</span>
-              </button>
-            );
-          })}
+        {/* 13 Platform Filter Tabs (Row 1: 6 cols, Row 2: 7 cols on desktop matching Figma) */}
+        <div className="mt-12 space-y-3 sm:space-y-4" role="tablist" aria-label="Social media platforms">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 sm:gap-4">
+            {PLATFORMS.slice(0, 6).map((platform) => {
+              const isActive = platform.id === activeId;
+              return (
+                <button
+                  key={platform.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveId(platform.id)}
+                  className={`inline-flex items-center justify-center gap-2.5 rounded-[10px] px-3 py-2.5 text-[13.5px] font-medium transition-all duration-200 cursor-pointer ${
+                    isActive
+                      ? 'btn-primary-gradient text-white'
+                      : 'border border-[#d8945c]/30 bg-[#141110]/85 text-white/85 hover:border-[#ff7a2a]/70 hover:text-white'
+                  }`}
+                >
+                  <img src={platform.icon} alt="" className="h-5 w-5 shrink-0 object-contain" />
+                  <span className="truncate">{platform.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7 sm:gap-4">
+            {PLATFORMS.slice(6).map((platform) => {
+              const isActive = platform.id === activeId;
+              return (
+                <button
+                  key={platform.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveId(platform.id)}
+                  className={`inline-flex items-center justify-center gap-2 rounded-[10px] px-3 py-2.5 text-[13.5px] font-medium transition-all duration-200 cursor-pointer ${
+                    isActive
+                      ? 'btn-primary-gradient text-white'
+                      : 'border border-[#d8945c]/30 bg-[#141110]/85 text-white/85 hover:border-[#ff7a2a]/70 hover:text-white'
+                  }`}
+                >
+                  <img src={platform.icon} alt="" className="h-5 w-5 shrink-0 object-contain" />
+                  <span className="truncate">{platform.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Active Platform Detail Card */}
-        <div className="mt-10 rounded-[20px] border border-[#d8945c]/35 bg-[#121010]/85 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.7)] backdrop-blur-sm sm:p-10 lg:p-12">
+        <div className="mt-8 rounded-[18px] border border-[#d8945c]/35 bg-[#121010]/85 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.7)] backdrop-blur-sm sm:p-10 lg:p-12">
           <AnimatePresence mode="wait">
             <motion.div
               key={activePlatform.id}
@@ -223,7 +248,9 @@ export default function Services({ onOpenModal }) {
                 <img
                   src={smmShowcaseIllustration}
                   alt={activePlatform.title}
-                  className="w-full max-w-[500px] h-auto select-none drop-shadow-[0_18px_36px_rgba(0,0,0,0.65)]"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full max-w-[490px] h-auto select-none drop-shadow-[0_18px_36px_rgba(0,0,0,0.65)]"
                 />
                 {activePlatform.id !== 'facebook' && (
                   <div className="absolute right-4 top-3 flex items-center gap-2 rounded-full border border-[#ff7a2a]/50 bg-black/85 px-3.5 py-1.5 shadow-lg backdrop-blur-md">
@@ -236,10 +263,10 @@ export default function Services({ onOpenModal }) {
               </div>
 
               <div className="lg:col-span-6">
-                <h3 className="text-[22px] font-bold text-[#ff7a2a] sm:text-[26px]">
+                <h3 className="text-[22px] font-bold text-[#ff7a2a] sm:text-[24px]">
                   {activePlatform.title}
                 </h3>
-                <p className="mt-4 text-[14.5px] leading-[1.7] text-white/75 sm:text-[15.5px]">
+                <p className="mt-3.5 max-w-[520px] text-[14px] leading-[1.7] text-white/75 sm:text-[14.5px]">
                   {activePlatform.description}
                 </p>
                 <div className="mt-7">
@@ -247,6 +274,7 @@ export default function Services({ onOpenModal }) {
                     icon={ArrowUpRight}
                     iconPosition="right"
                     onClick={() => onOpenModal({ type: 'signup' })}
+                    className="min-w-[215px]"
                   >
                     {activePlatform.cta}
                   </Button>
@@ -256,18 +284,19 @@ export default function Services({ onOpenModal }) {
           </AnimatePresence>
         </div>
 
-        <div className="mt-12 flex justify-center">
+        <div className="mt-11 flex justify-center">
           <Button
             icon={ArrowUpRight}
             iconPosition="right"
             onClick={() => onOpenModal({ type: 'signup' })}
+            className="min-w-[245px]"
           >
             View More Services &amp; Prices
           </Button>
         </div>
       </div>
 
-      <div className="section-divider mt-20" />
+      <div className="section-divider mt-14" />
     </section>
   );
 }

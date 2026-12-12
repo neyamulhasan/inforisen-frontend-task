@@ -13,9 +13,12 @@ export default function Story({ onOpenModal }) {
         <img
           src={bgHeroGrid}
           alt=""
-          className="h-full w-full object-cover opacity-85"
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover opacity-95"
         />
-        <div className="absolute right-[10%] top-1/2 h-[500px] w-[500px] -translate-y-1/2 rounded-full bg-[#ff7a2a]/10 blur-[140px]" />
+        <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black to-transparent" />
       </div>
 
       <div className="container-main relative z-10">
@@ -30,6 +33,7 @@ export default function Story({ onOpenModal }) {
             <SectionHeader
               align="left"
               badge="SMM Panel Services Provider"
+              titleClassName="!text-[24px] sm:!text-[28px] xl:!text-[31px]"
               title={
                 <>
                   The Story Behind <span className="text-[#ff7a2a]">Inforisen</span>
@@ -37,7 +41,7 @@ export default function Story({ onOpenModal }) {
               }
             />
 
-            <div className="mt-5 space-y-4 text-[14px] leading-[1.72] text-white/75 sm:text-[14.5px]">
+            <div className="mt-5 max-w-[500px] space-y-4 text-[13.5px] leading-[1.7] text-white/75 sm:text-[14px]">
               <p>
                 Inforisen started in 2020 after our founder experienced overpriced panels, frequent scams,
                 slow delivery, and poor refunds firsthand. So we built what the market was missing.
@@ -54,7 +58,7 @@ export default function Story({ onOpenModal }) {
             </div>
 
             <div className="mt-8">
-              <Button icon={Lock} onClick={() => onOpenModal({ type: 'signup' })}>
+              <Button icon={Lock} onClick={() => onOpenModal({ type: 'signup' })} className="min-w-[190px]">
                 Sign Up for Free
               </Button>
             </div>

@@ -64,7 +64,7 @@ export default function ReviewPlatforms() {
       <div className="container-main relative z-10">
         <SectionHeader badge="Why Choose Us" title="Why Users Choose Us?" />
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mx-auto mt-12 grid max-w-[1160px] grid-cols-1 gap-6 md:grid-cols-3">
           {REVIEW_CARDS.map((card, idx) => (
             <motion.div
               key={card.name}
@@ -73,7 +73,7 @@ export default function ReviewPlatforms() {
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.4, delay: idx * 0.07 }}
               whileHover={{ y: -4, borderColor: 'rgba(255, 122, 42, 0.7)' }}
-              className="flex flex-col items-center justify-center rounded-[18px] border border-[#d8945c]/35 bg-[#120d0a]/80 px-6 py-11 backdrop-blur-sm transition-colors duration-200"
+              className="flex flex-col items-center justify-center rounded-[16px] border border-[#d8945c]/35 bg-[#140d09]/45 px-6 py-11 backdrop-blur-[2px] transition-colors duration-200"
             >
               {card.logo}
               <FiveStars />
