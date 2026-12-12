@@ -110,18 +110,17 @@ export default function CountriesTimeline() {
                     idx > 0 ? 'md:-mt-4' : ''
                   }`}
                 >
-                  {/* Node dot + dotted connector (Desktop) */}
+                  {/* Node dot centered dead-on vertical spine + dotted connector toward card (Desktop) */}
                   <div
-                    className="pointer-events-none absolute left-1/2 top-1/2 z-20 hidden -translate-x-1/2 -translate-y-1/2 md:flex items-center"
+                    className="pointer-events-none absolute left-1/2 top-1/2 z-20 hidden -translate-x-1/2 -translate-y-1/2 md:block"
                     aria-hidden="true"
                   >
-                    {isLeft && (
-                      <span className="w-10 border-t border-dotted border-[#ff9b52]/75" />
-                    )}
-                    <span className="h-3.5 w-3.5 rounded-full bg-[#ff7a2a] shadow-[0_0_16px_4px_rgba(255,122,42,0.85)]" />
-                    {!isLeft && (
-                      <span className="w-10 border-t border-dotted border-[#ff9b52]/75" />
-                    )}
+                    <span className="block h-3.5 w-3.5 rounded-full bg-[#ff7a2a] shadow-[0_0_16px_4px_rgba(255,122,42,0.85)]" />
+                    <span
+                      className={`absolute top-1/2 w-12 -translate-y-1/2 border-t border-dotted border-[#ff9b52]/75 ${
+                        isLeft ? 'right-full mr-1.5' : 'left-full ml-1.5'
+                      }`}
+                    />
                   </div>
 
                   {/* Card Column */}

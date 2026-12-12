@@ -79,13 +79,16 @@ export default function PaymentGateways() {
       <div className="container-main relative z-10 space-y-16">
         {/* Verified by Pay Station */}
         <div className="relative rounded-[18px] border border-[#ff7a2a]/65 bg-black px-5 pb-7 pt-12 sm:px-9 sm:pb-9 sm:pt-14">
-          <div className="absolute -top-9 left-6 flex items-center bg-black px-4 sm:left-14">
+          <div className="absolute -top-10 left-6 flex flex-col items-start bg-black px-4 sm:left-14">
+            <span className="mb-0.5 text-[11px] font-semibold leading-none tracking-wide text-white sm:text-[12px]">
+              Verified by
+            </span>
             <img
               src={payStationLogo}
-              alt="Verified by Pay Station"
+              alt="Pay Station"
               loading="lazy"
               decoding="async"
-              className="h-16 w-auto object-contain"
+              className="h-12 w-auto object-contain sm:h-14"
             />
           </div>
 
