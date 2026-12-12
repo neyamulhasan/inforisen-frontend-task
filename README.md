@@ -96,4 +96,4 @@ npm run preview
 
 ## Deployment
 
-- **Live URL:** Pending Vercel deployment
+- **Live URL:** https://inforisen-frontend-task-coral.vercel.app/
