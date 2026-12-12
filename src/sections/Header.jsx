@@ -16,8 +16,8 @@ export default function Header({ onOpenModal, warmGlow, onToggleGlow }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 border-b border-white/[0.06] bg-black/85 backdrop-blur-md">
-      <div className="container-main flex h-[72px] items-center justify-between">
+    <header className="fixed top-0 left-0 right-0 z-40 bg-[#0a0a0a]/95 backdrop-blur-md">
+      <div className="container-main flex h-[76px] lg:h-[88px] items-center justify-between">
         <a
           href="#hero"
           className="font-sans text-[22px] font-extrabold tracking-tight text-white transition hover:text-[#ff7a2a]"
@@ -25,12 +25,12 @@ export default function Header({ onOpenModal, warmGlow, onToggleGlow }) {
           Inforisen
         </a>
 
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Primary navigation">
+        <nav className="hidden lg:flex items-center gap-8 xl:gap-11" aria-label="Primary navigation">
           {NAV_LINKS.map((item) => (
             <a
               key={item.label}
               href={item.href}
-              className="text-[14px] font-medium text-white/85 transition-colors hover:text-[#ff7a2a]"
+              className="text-[14px] font-normal text-white/85 transition-colors hover:text-[#ff7a2a]"
             >
               {item.label}
             </a>
@@ -41,7 +41,7 @@ export default function Header({ onOpenModal, warmGlow, onToggleGlow }) {
           <button
             type="button"
             onClick={() => onOpenModal({ type: 'signup' })}
-            className="hidden sm:inline-flex items-center gap-2 text-[14px] font-semibold text-white transition-colors hover:text-[#ff7a2a] cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-2 text-[14px] font-medium text-white transition-colors hover:text-[#ff7a2a] cursor-pointer"
           >
             <Lock className="h-4 w-4 text-white/90" />
             <span>Sign Up</span>
@@ -52,7 +52,7 @@ export default function Header({ onOpenModal, warmGlow, onToggleGlow }) {
             onClick={onToggleGlow}
             aria-label="Toggle ambient glow intensity"
             title={warmGlow ? 'Switch to standard dark mode' : 'Boost warm solar ambient glow'}
-            className={`relative flex h-[28px] w-[54px] items-center overflow-hidden rounded-full border transition-all duration-300 cursor-pointer ${
+            className={`relative flex h-[30px] w-[58px] items-center overflow-hidden rounded-full border transition-all duration-300 cursor-pointer ${
               warmGlow
                 ? 'border-[#ffb56b] shadow-[0_0_16px_rgba(255,140,40,0.65)]'
                 : 'border-[#ff9642]/45 shadow-[0_0_10px_rgba(255,122,42,0.28)]'
