@@ -12,23 +12,23 @@ import Button from '../components/Button';
 import SparkleOrnament from '../components/SparkleOrnament';
 
 const ORBIT_BADGES = [
-  { name: 'American Express', logo: amexLogo, pos: 'left-[14%] top-[8%] sm:left-[18%] sm:top-[6%]' },
-  { name: 'Mastercard', logo: mastercardLogo, pos: 'right-[14%] top-[8%] sm:right-[18%] sm:top-[6%]' },
-  { name: 'NexusPay', logo: nexuspayLogo, pos: 'left-1/2 top-[26%] -translate-x-1/2' },
-  { name: 'bKash', logo: bkashLogo, pos: 'left-[22%] top-[53%] sm:left-[28%] sm:top-[52%]' },
-  { name: 'Nagad', logo: nagadLogo, pos: 'right-[22%] top-[53%] sm:right-[28%] sm:top-[52%]' },
-  { name: 'Visa', logo: visaLogo, pos: 'left-[5%] top-[69%] sm:left-[9%] sm:top-[66%]' },
+  { name: 'American Express', logo: amexLogo, pos: 'left-[18%] top-[5%] sm:left-[21%] sm:top-[4%]' },
+  { name: 'Mastercard', logo: mastercardLogo, pos: 'right-[18%] top-[5%] sm:right-[21%] sm:top-[4%]' },
+  { name: 'NexusPay', logo: nexuspayLogo, pos: 'left-1/2 top-[27%] -translate-x-1/2' },
+  { name: 'bKash', logo: bkashLogo, pos: 'left-[25%] top-[52%] sm:left-[28%] sm:top-[50%]' },
+  { name: 'Nagad', logo: nagadLogo, pos: 'right-[25%] top-[52%] sm:right-[28%] sm:top-[50%]' },
+  { name: 'Visa', logo: visaLogo, pos: 'left-[6%] top-[69%] sm:left-[10%] sm:top-[67%]' },
   { name: 'UnionPay', logo: unionpayLogo, pos: 'left-1/2 bottom-[2%] -translate-x-1/2' },
-  { name: 'Upay', logo: upayLogo, pos: 'right-[5%] top-[69%] sm:right-[9%] sm:top-[66%]' },
+  { name: 'Upay', logo: upayLogo, pos: 'right-[6%] top-[69%] sm:right-[10%] sm:top-[67%]' },
 ];
 
 const ORBIT_DOTS = [
-  'left-[24%] top-[34%]',
-  'left-[12%] top-[53%]',
+  'left-[27%] top-[34%]',
+  'left-[13%] top-[53%]',
   'right-[21%] top-[74%]',
-  'left-[49%] top-[64%]',
+  'left-[49%] top-[63%]',
   'right-[17%] top-[47%]',
-  'left-[23%] bottom-[8%]',
+  'left-[25%] bottom-[8%]',
 ];
 
 export default function PaymentOrbit({ onOpenModal }) {
@@ -72,21 +72,21 @@ export default function PaymentOrbit({ onOpenModal }) {
           </div>
         </div>
 
-        {/* 3D Concentric Orbital Discs */}
-        <div className="relative mx-auto mt-10 h-[310px] w-full max-w-[980px] sm:h-[400px] lg:h-[460px]">
-          {/* Outer Ellipse */}
+        {/* 3D Concentric Tiered Orbital Ellipses */}
+        <div className="relative mx-auto mt-10 h-[310px] w-full max-w-[940px] sm:h-[400px] lg:h-[460px]">
+          {/* Outer Bottom Ellipse */}
           <div
-            className="absolute left-1/2 top-[16%] h-[74%] w-[98%] -translate-x-1/2 rounded-[50%] border border-[#ff9d52]/12 bg-[radial-gradient(ellipse_at_top,rgba(78,48,27,0.35),rgba(18,12,8,0.65)_70%)] shadow-[inset_0_1px_24px_rgba(255,140,60,0.08)]"
+            className="absolute left-1/2 top-[13%] h-[80%] w-[98%] -translate-x-1/2 rounded-[50%] border border-[#ff9d52]/12 bg-[radial-gradient(ellipse_at_top,rgba(62,38,20,0.45)_0%,rgba(24,15,9,0.72)_60%,rgba(14,9,5,0.88)_100%)] shadow-[0_12px_40px_rgba(0,0,0,0.85)]"
             aria-hidden="true"
           />
           {/* Middle Ellipse */}
           <div
-            className="absolute left-1/2 top-[12%] h-[56%] w-[76%] -translate-x-1/2 rounded-[50%] border border-[#ff9d52]/14 bg-[radial-gradient(ellipse_at_top,rgba(82,50,28,0.4),rgba(18,12,8,0.6)_75%)]"
+            className="absolute left-1/2 top-[9%] h-[60%] w-[78%] -translate-x-1/2 rounded-[50%] border border-[#ff9d52]/14 bg-[radial-gradient(ellipse_at_top,rgba(76,46,24,0.48)_0%,rgba(26,16,9,0.75)_65%,rgba(14,9,5,0.9)_100%)]"
             aria-hidden="true"
           />
-          {/* Inner Ellipse */}
+          {/* Inner Top Ellipse */}
           <div
-            className="absolute left-1/2 top-[8%] h-[36%] w-[52%] -translate-x-1/2 rounded-[50%] border border-[#ff9d52]/16 bg-[radial-gradient(ellipse_at_center,rgba(90,54,30,0.45),rgba(20,13,9,0.55)_80%)]"
+            className="absolute left-1/2 top-[5%] h-[40%] w-[56%] -translate-x-1/2 rounded-[50%] border border-[#ff9d52]/16 bg-[radial-gradient(ellipse_at_top,rgba(92,56,30,0.52)_0%,rgba(28,17,10,0.78)_70%,rgba(14,9,5,0.9)_100%)]"
             aria-hidden="true"
           />
 
@@ -94,7 +94,7 @@ export default function PaymentOrbit({ onOpenModal }) {
           {ORBIT_DOTS.map((pos, idx) => (
             <span
               key={idx}
-              className={`pointer-events-none absolute h-2 w-2 rounded-full bg-white shadow-[0_0_10px_2px_rgba(255,255,255,0.85)] ${pos}`}
+              className={`pointer-events-none absolute h-2 w-2 rounded-full bg-white shadow-[0_0_10px_2px_rgba(255,255,255,0.88)] ${pos}`}
               aria-hidden="true"
             />
           ))}
@@ -109,11 +109,13 @@ export default function PaymentOrbit({ onOpenModal }) {
               transition={{ duration: 0.4, delay: idx * 0.05 }}
               whileHover={{ scale: 1.12, y: -4 }}
               title={badge.name}
-              className={`absolute z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white p-2 shadow-[0_0_24px_rgba(255,255,255,0.42)] sm:h-16 sm:w-16 sm:p-2.5 lg:h-[68px] lg:w-[68px] ${badge.pos}`}
+              className={`absolute z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white p-2 shadow-[0_0_26px_rgba(255,255,255,0.55)] sm:h-16 sm:w-16 sm:p-2.5 lg:h-[70px] lg:w-[70px] ${badge.pos}`}
             >
               <img
                 src={badge.logo}
                 alt={badge.name}
+                loading="lazy"
+                decoding="async"
                 className="max-h-full max-w-full object-contain"
               />
             </motion.div>

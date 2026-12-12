@@ -35,13 +35,13 @@ export default function GlobalStats({ onOpenModal }) {
       </div>
 
       {/* Warm side ambient glow behind the stats grid */}
-      <div className="pointer-events-none absolute inset-x-0 top-[34%] flex justify-center" aria-hidden="true">
+      <div className="pointer-events-none absolute inset-x-0 top-[24%] flex justify-center" aria-hidden="true">
         <img
           src={bgAmbientGlow}
           alt=""
           loading="lazy"
           decoding="async"
-          className="h-[520px] w-full max-w-[1920px] object-cover opacity-95"
+          className="h-[680px] w-full max-w-[1920px] object-cover object-center opacity-95"
         />
       </div>
 
@@ -94,8 +94,8 @@ export default function GlobalStats({ onOpenModal }) {
           </motion.div>
         </div>
 
-        {/* Stats Cards (4 on row 1, 2 centered on row 2) */}
-        <div className="mx-auto mt-14 flex max-w-[1260px] flex-wrap justify-center gap-5">
+        {/* Stats Cards (4 on row 1, 2 centered on row 2 aligned with container-main) */}
+        <div className="mt-14 flex flex-wrap justify-center gap-5">
           {STATS.map(({ label, value, Icon }, index) => (
             <motion.div
               key={label}
@@ -104,7 +104,9 @@ export default function GlobalStats({ onOpenModal }) {
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.4, delay: index * 0.05 }}
               whileHover={{ y: -4, borderColor: 'rgba(255, 122, 42, 0.7)' }}
-              className="stats-card-surface flex w-full flex-col items-center justify-center rounded-[12px] px-4 py-6 text-center transition-colors duration-200 sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)]"
+              className={`${
+                index % 2 === 0 ? 'stats-card-right-glow' : 'stats-card-left-glow'
+              } flex w-full flex-col items-center justify-center rounded-[12px] px-4 py-7 text-center backdrop-blur-[2px] transition-colors duration-200 sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)]`}
             >
               <Icon className="h-8 w-8 text-[#ff7a2a] stroke-[1.55]" />
               <span className="mt-3 text-[12px] font-medium text-white/75">{label}</span>
