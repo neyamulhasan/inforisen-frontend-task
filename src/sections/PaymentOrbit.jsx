@@ -12,23 +12,24 @@ import Button from '../components/Button';
 import SparkleOrnament from '../components/SparkleOrnament';
 
 const ORBIT_BADGES = [
-  { name: 'American Express', logo: amexLogo, pos: 'left-[18%] top-[5%] sm:left-[21%] sm:top-[4%]' },
-  { name: 'Mastercard', logo: mastercardLogo, pos: 'right-[18%] top-[5%] sm:right-[21%] sm:top-[4%]' },
-  { name: 'NexusPay', logo: nexuspayLogo, pos: 'left-1/2 top-[27%] -translate-x-1/2' },
-  { name: 'bKash', logo: bkashLogo, pos: 'left-[25%] top-[52%] sm:left-[28%] sm:top-[50%]' },
-  { name: 'Nagad', logo: nagadLogo, pos: 'right-[25%] top-[52%] sm:right-[28%] sm:top-[50%]' },
-  { name: 'Visa', logo: visaLogo, pos: 'left-[6%] top-[69%] sm:left-[10%] sm:top-[67%]' },
-  { name: 'UnionPay', logo: unionpayLogo, pos: 'left-1/2 bottom-[2%] -translate-x-1/2' },
-  { name: 'Upay', logo: upayLogo, pos: 'right-[6%] top-[69%] sm:right-[10%] sm:top-[67%]' },
+  { name: 'American Express', logo: amexLogo, pos: 'left-[23.8%] top-[23.9%]' },
+  { name: 'Mastercard', logo: mastercardLogo, pos: 'left-[76.2%] top-[23.9%]' },
+  { name: 'NexusPay', logo: nexuspayLogo, pos: 'left-[50.0%] top-[39.8%]' },
+  { name: 'bKash', logo: bkashLogo, pos: 'left-[34.1%] top-[60.4%]' },
+  { name: 'Nagad', logo: nagadLogo, pos: 'left-[65.9%] top-[60.4%]' },
+  { name: 'Visa', logo: visaLogo, pos: 'left-[12.0%] top-[72.9%]' },
+  { name: 'UnionPay', logo: unionpayLogo, pos: 'left-[50.0%] top-[90.7%]' },
+  { name: 'Upay', logo: upayLogo, pos: 'left-[88.0%] top-[72.9%]' },
 ];
 
 const ORBIT_DOTS = [
-  'left-[27%] top-[34%]',
-  'left-[13%] top-[53%]',
-  'right-[21%] top-[74%]',
-  'left-[49%] top-[63%]',
-  'right-[17%] top-[47%]',
-  'left-[25%] bottom-[8%]',
+  'left-[28.3%] top-[30.4%]',
+  'left-[56.0%] top-[39.2%]',
+  'left-[14.0%] top-[39.9%]',
+  'left-[76.0%] top-[54.5%]',
+  'left-[50.0%] top-[63.5%]',
+  'left-[26.2%] top-[84.6%]',
+  'left-[59.2%] top-[89.9%]',
 ];
 
 export default function PaymentOrbit({ onOpenModal }) {
@@ -72,30 +73,100 @@ export default function PaymentOrbit({ onOpenModal }) {
           </div>
         </div>
 
-        {/* 3D Concentric Tiered Orbital Ellipses sharing faded top arc */}
-        <div className="relative mx-auto mt-10 h-[310px] w-full max-w-[940px] sm:h-[400px] lg:h-[460px]">
-          <div
-            className="pointer-events-none absolute inset-0"
-            style={{
-              maskImage: 'linear-gradient(to bottom, transparent 0%, black 26%, black 100%)',
-              WebkitMaskImage:
-                'linear-gradient(to bottom, transparent 0%, black 26%, black 100%)',
-            }}
+        {/* 3D Concentric Terraced Orbital Ellipses matching Figma Home.png */}
+        <div className="relative mx-auto mt-6 aspect-[2448/840] w-full max-w-[1060px]">
+          <svg
+            viewBox="0 0 2448 840"
+            fill="none"
+            className="pointer-events-none absolute inset-0 h-full w-full"
             aria-hidden="true"
           >
-            {/* Outer Bottom Ellipse */}
-            <div className="absolute left-1/2 top-[4%] h-[90%] w-[98%] -translate-x-1/2 rounded-[50%] border border-[#ffb478]/20 bg-[radial-gradient(ellipse_at_top,rgba(68,41,22,0.42)_0%,rgba(24,15,9,0.74)_58%,rgba(14,9,5,0.9)_100%)]" />
-            {/* Middle Ellipse */}
-            <div className="absolute left-1/2 top-[4%] h-[68%] w-[78%] -translate-x-1/2 rounded-[50%] border border-[#ffb478]/22 bg-[radial-gradient(ellipse_at_top,rgba(82,49,26,0.46)_0%,rgba(26,16,9,0.76)_62%,rgba(14,9,5,0.9)_100%)]" />
-            {/* Inner Top Ellipse */}
-            <div className="absolute left-1/2 top-[4%] h-[46%] w-[56%] -translate-x-1/2 rounded-[50%] border border-[#ffb478]/24 bg-[radial-gradient(ellipse_at_top,rgba(98,58,31,0.5)_0%,rgba(28,17,10,0.78)_66%,rgba(14,9,5,0.9)_100%)]" />
-          </div>
+            <defs>
+              {/* Soft fade from pure black top into solid lower hemisphere */}
+              <linearGradient id="orbitTopMaskGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="white" stopOpacity="0" />
+                <stop offset="18%" stopColor="white" stopOpacity="0.45" />
+                <stop offset="46%" stopColor="white" stopOpacity="1" />
+                <stop offset="100%" stopColor="white" stopOpacity="1" />
+              </linearGradient>
+              <mask id="orbitFadeMask">
+                <rect x="0" y="0" width="2448" height="840" fill="url(#orbitTopMaskGrad)" />
+              </mask>
+
+              {/* Warm spotlight glow falling from Create An Account onto center bowl */}
+              <radialGradient id="orbitCenterSpot" cx="50%" cy="6%" r="55%">
+                <stop offset="0%" stopColor="#ffd7b3" stopOpacity="0.24" />
+                <stop offset="35%" stopColor="#b96d38" stopOpacity="0.14" />
+                <stop offset="75%" stopColor="#3c2212" stopOpacity="0.06" />
+                <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+              </radialGradient>
+
+              {/* Dish vertical bronze shading */}
+              <linearGradient id="dishOuterFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#140c07" stopOpacity="0.15" />
+                <stop offset="55%" stopColor="#26170d" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#331e11" stopOpacity="0.82" />
+              </linearGradient>
+              <linearGradient id="dishMidFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#160d08" stopOpacity="0.2" />
+                <stop offset="50%" stopColor="#2d1c10" stopOpacity="0.62" />
+                <stop offset="100%" stopColor="#3e2616" stopOpacity="0.86" />
+              </linearGradient>
+              <linearGradient id="dishInnerFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#1e130c" stopOpacity="0.25" />
+                <stop offset="48%" stopColor="#362214" stopOpacity="0.66" />
+                <stop offset="100%" stopColor="#462b19" stopOpacity="0.88" />
+              </linearGradient>
+
+              {/* Warm thin lower rim strokes */}
+              <linearGradient id="dishStrokeGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
+                <stop offset="40%" stopColor="#d99a62" stopOpacity="0.18" />
+                <stop offset="100%" stopColor="#f0ad70" stopOpacity="0.42" />
+              </linearGradient>
+            </defs>
+
+            <g mask="url(#orbitFadeMask)">
+              {/* Outer Ellipse */}
+              <ellipse
+                cx="1224"
+                cy="350"
+                rx="1206"
+                ry="412"
+                fill="url(#dishOuterFill)"
+                stroke="url(#dishStrokeGrad)"
+                strokeWidth="2"
+              />
+              {/* Middle Ellipse */}
+              <ellipse
+                cx="1224"
+                cy="270"
+                rx="910"
+                ry="263"
+                fill="url(#dishMidFill)"
+                stroke="url(#dishStrokeGrad)"
+                strokeWidth="2"
+              />
+              {/* Inner Ellipse */}
+              <ellipse
+                cx="1224"
+                cy="100"
+                rx="710"
+                ry="234"
+                fill="url(#dishInnerFill)"
+                stroke="url(#dishStrokeGrad)"
+                strokeWidth="2"
+              />
+              {/* Warm top-center beam overlay across bowls */}
+              <ellipse cx="1224" cy="350" rx="1206" ry="412" fill="url(#orbitCenterSpot)" />
+            </g>
+          </svg>
 
           {/* Orbital sparkle dots */}
           {ORBIT_DOTS.map((pos, idx) => (
             <span
               key={idx}
-              className={`pointer-events-none absolute h-2 w-2 rounded-full bg-white shadow-[0_0_10px_2px_rgba(255,255,255,0.88)] ${pos}`}
+              className={`pointer-events-none absolute z-10 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_10px_2px_rgba(255,255,255,0.92)] sm:h-2 sm:w-2 ${pos}`}
               aria-hidden="true"
             />
           ))}
@@ -110,7 +181,7 @@ export default function PaymentOrbit({ onOpenModal }) {
               transition={{ duration: 0.4, delay: idx * 0.05 }}
               whileHover={{ scale: 1.12, y: -4 }}
               title={badge.name}
-              className={`absolute z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white p-2 shadow-[0_0_26px_rgba(255,255,255,0.55)] sm:h-16 sm:w-16 sm:p-2.5 lg:h-[70px] lg:w-[70px] ${badge.pos}`}
+              className={`absolute z-10 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white p-1.5 shadow-[0_0_24px_rgba(255,255,255,0.68)] sm:h-12 sm:w-12 sm:p-2 md:h-14 md:w-14 lg:h-[60px] lg:w-[60px] ${badge.pos}`}
             >
               <img
                 src={badge.logo}
