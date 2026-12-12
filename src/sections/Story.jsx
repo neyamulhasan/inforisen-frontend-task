@@ -13,9 +13,9 @@ export default function Story({ onOpenModal }) {
         <img
           src={bgHeroGrid}
           alt=""
-          className="h-full w-full object-cover opacity-35"
+          className="h-full w-full object-cover opacity-85"
         />
-        <div className="absolute right-[10%] top-1/2 h-[500px] w-[500px] -translate-y-1/2 rounded-full bg-[#ff7a2a]/14 blur-[140px]" />
+        <div className="absolute right-[10%] top-1/2 h-[500px] w-[500px] -translate-y-1/2 rounded-full bg-[#ff7a2a]/10 blur-[140px]" />
       </div>
 
       <div className="container-main relative z-10">

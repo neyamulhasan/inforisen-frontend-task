@@ -8,6 +8,7 @@ export default function SectionHeader({
   align = 'center',
   showSparkles = true,
   className = '',
+  titleClassName = '',
 }) {
   const isCenter = align === 'center';
 
@@ -33,7 +34,9 @@ export default function SectionHeader({
         </div>
       )}
 
-      <h2 className="font-mono text-[26px] sm:text-[32px] lg:text-[36px] font-medium leading-[1.3] tracking-[-0.015em] text-white">
+      <h2
+        className={`font-mono text-[26px] sm:text-[32px] lg:text-[36px] font-medium leading-[1.3] tracking-[-0.015em] text-white ${titleClassName}`}
+      >
         {title}
       </h2>
 
