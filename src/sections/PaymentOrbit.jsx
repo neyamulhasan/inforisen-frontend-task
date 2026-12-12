@@ -72,23 +72,24 @@ export default function PaymentOrbit({ onOpenModal }) {
           </div>
         </div>
 
-        {/* 3D Concentric Tiered Orbital Ellipses */}
+        {/* 3D Concentric Tiered Orbital Ellipses sharing faded top arc */}
         <div className="relative mx-auto mt-10 h-[310px] w-full max-w-[940px] sm:h-[400px] lg:h-[460px]">
-          {/* Outer Bottom Ellipse */}
           <div
-            className="absolute left-1/2 top-[13%] h-[80%] w-[98%] -translate-x-1/2 rounded-[50%] border border-[#ff9d52]/12 bg-[radial-gradient(ellipse_at_top,rgba(62,38,20,0.45)_0%,rgba(24,15,9,0.72)_60%,rgba(14,9,5,0.88)_100%)] shadow-[0_12px_40px_rgba(0,0,0,0.85)]"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              maskImage: 'linear-gradient(to bottom, transparent 0%, black 26%, black 100%)',
+              WebkitMaskImage:
+                'linear-gradient(to bottom, transparent 0%, black 26%, black 100%)',
+            }}
             aria-hidden="true"
-          />
-          {/* Middle Ellipse */}
-          <div
-            className="absolute left-1/2 top-[9%] h-[60%] w-[78%] -translate-x-1/2 rounded-[50%] border border-[#ff9d52]/14 bg-[radial-gradient(ellipse_at_top,rgba(76,46,24,0.48)_0%,rgba(26,16,9,0.75)_65%,rgba(14,9,5,0.9)_100%)]"
-            aria-hidden="true"
-          />
-          {/* Inner Top Ellipse */}
-          <div
-            className="absolute left-1/2 top-[5%] h-[40%] w-[56%] -translate-x-1/2 rounded-[50%] border border-[#ff9d52]/16 bg-[radial-gradient(ellipse_at_top,rgba(92,56,30,0.52)_0%,rgba(28,17,10,0.78)_70%,rgba(14,9,5,0.9)_100%)]"
-            aria-hidden="true"
-          />
+          >
+            {/* Outer Bottom Ellipse */}
+            <div className="absolute left-1/2 top-[4%] h-[90%] w-[98%] -translate-x-1/2 rounded-[50%] border border-[#ffb478]/20 bg-[radial-gradient(ellipse_at_top,rgba(68,41,22,0.42)_0%,rgba(24,15,9,0.74)_58%,rgba(14,9,5,0.9)_100%)]" />
+            {/* Middle Ellipse */}
+            <div className="absolute left-1/2 top-[4%] h-[68%] w-[78%] -translate-x-1/2 rounded-[50%] border border-[#ffb478]/22 bg-[radial-gradient(ellipse_at_top,rgba(82,49,26,0.46)_0%,rgba(26,16,9,0.76)_62%,rgba(14,9,5,0.9)_100%)]" />
+            {/* Inner Top Ellipse */}
+            <div className="absolute left-1/2 top-[4%] h-[46%] w-[56%] -translate-x-1/2 rounded-[50%] border border-[#ffb478]/24 bg-[radial-gradient(ellipse_at_top,rgba(98,58,31,0.5)_0%,rgba(28,17,10,0.78)_66%,rgba(14,9,5,0.9)_100%)]" />
+          </div>
 
           {/* Orbital sparkle dots */}
           {ORBIT_DOTS.map((pos, idx) => (

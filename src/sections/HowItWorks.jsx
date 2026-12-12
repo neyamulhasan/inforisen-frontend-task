@@ -59,7 +59,7 @@ export default function HowItWorks({ onOpenModal }) {
     <section id="how-it-works" className="relative overflow-hidden bg-black py-20 lg:py-24">
       {/* Subtle bronze/orange globe network vector backdrop */}
       <div
-        className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.22]"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.36]"
         aria-hidden="true"
       >
         <img
@@ -67,7 +67,7 @@ export default function HowItWorks({ onOpenModal }) {
           alt=""
           loading="lazy"
           decoding="async"
-          className="mt-20 w-full max-w-[1080px] select-none object-contain saturate-[0.9]"
+          className="mt-20 w-full max-w-[1080px] select-none object-contain saturate-[0.95]"
         />
       </div>
 
@@ -83,7 +83,7 @@ export default function HowItWorks({ onOpenModal }) {
           }
         />
 
-        <div className="mt-14 grid grid-cols-1 gap-x-12 gap-y-8 pl-3.5 sm:pl-4 md:grid-cols-2 lg:gap-x-14">
+        <div className="mx-auto mt-14 grid max-w-[1160px] grid-cols-1 gap-x-12 gap-y-8 pl-3.5 sm:pl-4 md:grid-cols-2 lg:gap-x-14">
           {STEPS.map((step, index) => (
             <motion.div
               key={step.title}
@@ -92,10 +92,10 @@ export default function HowItWorks({ onOpenModal }) {
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.4, delay: index * 0.06 }}
               whileHover={{ y: -3, borderColor: 'rgba(255, 122, 42, 0.6)' }}
-              className="diamond-pattern relative rounded-[14px] border border-[#d8945c]/28 py-7 pl-9 pr-7 backdrop-blur-[2px] transition-colors duration-200 sm:py-7 sm:pl-10 sm:pr-8"
+              className="diamond-pattern relative rounded-[14px] border border-[#d8945c]/34 py-7 pl-9 pr-7 backdrop-blur-[2px] transition-colors duration-200 sm:py-7 sm:pl-10 sm:pr-8"
             >
               {/* Hanging Roman numeral badge aligned vertically with heading */}
-              <div className="absolute -left-4 top-7 flex h-8 w-8 items-center justify-center rounded-[6px] bg-gradient-to-b from-[#ff8736] to-[#c65616] font-serif text-[14px] font-semibold text-white shadow-[0_4px_12px_rgba(0,0,0,0.45)]">
+              <div className="absolute -left-4 top-7 flex h-8 w-8 items-center justify-center rounded-[6px] border border-white/20 bg-gradient-to-b from-[#ff8a3a] to-[#c95816] font-serif text-[14px] font-semibold text-white shadow-[0_4px_12px_rgba(0,0,0,0.45)]">
                 {step.numeral}
               </div>
 

@@ -55,9 +55,13 @@ const REVIEW_CARDS = [
 export default function ReviewPlatforms() {
   return (
     <section id="reviews" className="relative overflow-hidden bg-[#0c0704] py-20 lg:py-24">
-      {/* Subtle diagonal warm light rays matching Figma */}
+      {/* Centered top-down sunburst light rays matching Figma */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(125deg,rgba(255,122,42,0.12)_0%,transparent_28%,rgba(255,122,42,0.09)_50%,transparent_72%,rgba(255,122,42,0.11)_100%)]"
+        className="pointer-events-none absolute inset-0 opacity-85"
+        style={{
+          background:
+            'conic-gradient(from 142deg at 50% -18%, transparent 0deg, rgba(255, 134, 52, 0.14) 10deg, transparent 22deg, rgba(255, 134, 52, 0.12) 34deg, transparent 44deg, rgba(255, 134, 52, 0.14) 56deg, transparent 72deg)',
+        }}
         aria-hidden="true"
       />
 

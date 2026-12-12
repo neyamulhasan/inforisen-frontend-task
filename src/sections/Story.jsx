@@ -74,7 +74,7 @@ export default function Story({ onOpenModal }) {
             <img
               src={paymentBitcoinRings}
               alt="Concentric crypto and payment security illustration"
-              className="w-full max-w-[470px] h-auto select-none drop-shadow-[0_18px_50px_rgba(255,122,42,0.18)]"
+              className="w-full max-w-[520px] h-auto select-none drop-shadow-[0_18px_50px_rgba(255,122,42,0.18)]"
             />
           </motion.div>
         </div>

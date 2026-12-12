@@ -62,7 +62,9 @@ function TestimonialCard({ item, dimmed = false }) {
 
         {/* Speech bubble tail triangle */}
         <div
-          className="absolute -bottom-3 left-10 h-6 w-6 rotate-45 border-b border-r border-[#d8945c]/35 bg-[#1b1817]"
+          className={`absolute -bottom-3 left-10 h-6 w-6 rotate-45 border-b border-r ${
+            dimmed ? 'border-[#d8945c]/25 bg-[#0f0d0c]' : 'border-[#d8945c]/45 bg-[#0b0a09]'
+          }`}
           aria-hidden="true"
         />
       </div>

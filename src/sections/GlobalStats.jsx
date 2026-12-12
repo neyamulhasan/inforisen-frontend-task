@@ -30,7 +30,6 @@ export default function GlobalStats({ onOpenModal }) {
         <FourPointStar className="absolute right-[7%] top-[10%] h-3 w-3 text-[#ff8840]/65" />
         <FourPointStar className="absolute left-[7%] top-[30%] h-3.5 w-3.5 text-[#ff8840]/60" />
         <FourPointStar className="absolute left-[38%] top-[19%] h-3.5 w-3.5 text-[#ff8840]/55" />
-        <FourPointStar className="absolute left-[26%] top-[34%] h-8 w-8 text-[#f4965b]/90" />
         <FourPointStar className="absolute right-[26%] top-[16%] h-3.5 w-3.5 text-[#ff8840]/50" />
       </div>
 
@@ -45,17 +44,17 @@ export default function GlobalStats({ onOpenModal }) {
         aria-hidden="true"
       >
         <div
-          className="absolute -left-24 top-1/2 h-[440px] w-[58%] -translate-y-1/2 opacity-90 blur-[70px]"
+          className="absolute -left-24 top-1/2 h-[440px] w-[58%] -translate-y-1/2 opacity-95 blur-[70px]"
           style={{
             background:
-              'radial-gradient(ellipse 70% 58% at 15% 52%, rgba(196, 94, 32, 0.58) 0%, rgba(132, 56, 14, 0.34) 45%, transparent 78%)',
+              'radial-gradient(ellipse 72% 60% at 15% 52%, rgba(208, 98, 34, 0.65) 0%, rgba(138, 58, 15, 0.36) 46%, transparent 78%)',
           }}
         />
         <div
-          className="absolute -right-24 top-1/2 h-[440px] w-[58%] -translate-y-1/2 opacity-90 blur-[70px]"
+          className="absolute -right-24 top-1/2 h-[440px] w-[58%] -translate-y-1/2 opacity-95 blur-[70px]"
           style={{
             background:
-              'radial-gradient(ellipse 70% 58% at 85% 52%, rgba(196, 94, 32, 0.58) 0%, rgba(132, 56, 14, 0.34) 45%, transparent 78%)',
+              'radial-gradient(ellipse 72% 60% at 85% 52%, rgba(208, 98, 34, 0.65) 0%, rgba(138, 58, 15, 0.36) 46%, transparent 78%)',
           }}
         />
       </div>
@@ -68,7 +67,7 @@ export default function GlobalStats({ onOpenModal }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.45 }}
-            className="lg:col-span-7"
+            className="relative lg:col-span-7"
           >
             <span className="inline-block rounded-md border border-[#ff7a2a]/40 bg-[#231f20]/90 px-4 py-1.5 font-mono text-[11.5px] font-medium tracking-wide text-[#ff8d44]">
               Global Leader in SMM
@@ -81,6 +80,11 @@ export default function GlobalStats({ onOpenModal }) {
             <p className="mt-2.5 max-w-[600px] font-mono text-[22px] font-normal leading-[1.35] text-white sm:text-[28px] lg:text-[31px]">
               Join us today, and let&apos;s take your social media expertise to the next level!
             </p>
+
+            <FourPointStar
+              className="pointer-events-none mt-1 ml-[38%] h-8 w-8 text-[#f4965b]/90"
+              aria-hidden="true"
+            />
           </motion.div>
 
           <motion.div
